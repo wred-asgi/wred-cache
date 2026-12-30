@@ -12,9 +12,9 @@ from collections import OrderedDict
 from contextlib import AsyncExitStack, asynccontextmanager
 from functools import wraps
 
-import orjson
+import meteorjson
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 logger = logging.getLogger(__name__)
 
 
@@ -228,7 +228,7 @@ def _encode(result, maximum):
     if isinstance(body, (bytes, str)) and len(body) > maximum:
         return None
     try:
-        encoded = orjson.dumps(
+        encoded = meteorjson.dumps(
             {
                 "body": base64.b64encode(body).decode() if binary else body,
                 "binary": binary,
@@ -243,7 +243,7 @@ def _encode(result, maximum):
 
 
 def _decode(value):
-    data = orjson.loads(value)
+    data = meteorjson.loads(value)
     body = base64.b64decode(data["body"]) if data["binary"] else data["body"]
     return (
         (body, [tuple(h) for h in data["headers"]], data["status"])
@@ -338,7 +338,7 @@ class Cache:
                     raw = (
                         str(explicit)
                         if key is not None
-                        else orjson.dumps(
+                        else meteorjson.dumps(
                             [
                                 request.path,
                                 base64.b64encode(
@@ -366,7 +366,7 @@ class Cache:
                             self.prefix
                             + ":"
                             + hashlib.sha256(
-                                orjson.dumps([route, raw, versions])
+                                meteorjson.dumps([route, raw, versions])
                             ).hexdigest()
                         )
                         hit = await self.store.get(cache_key)

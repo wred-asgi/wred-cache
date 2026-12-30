@@ -1,9 +1,9 @@
 # wred-cache
 
-Opt-in GET response caching for Wred 0.13–0.15. Python 3.11+.
+Opt-in GET response caching for Wred 0.13–0.16. Python 3.11+.
 
 ```sh
-pip install './extensions/wred-cache[redis]'
+pip install 'wred-cache[redis]'
 ```
 
 ```python
